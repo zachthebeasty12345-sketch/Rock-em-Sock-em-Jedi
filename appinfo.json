@@ -1,0 +1,17 @@
+{
+  "uuid": "84a22539-b1ea-4610-bd79-3ca55c573e15",
+  "shortName": "Jedi Duel",
+  "longName": "Rock-em Sock-em Jedi",
+  "companyName": "IndieForce",
+  "versionLabel": "1.0",
+  "sdkVersion": "3",
+  "targetPlatforms": ["aplite", "basalt", "chalk"],
+  "watchapp": {
+    "watchface": false
+  },
+  "appKeys": {},
+  "resources": {
+    "media": []
+  },
+  "capabilities": []
+}

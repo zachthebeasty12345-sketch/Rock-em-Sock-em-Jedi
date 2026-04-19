@@ -1,0 +1,28 @@
+import os.path
+
+top = '.'
+out = 'build'
+
+def options(ctx):
+    ctx.load('pebble_sdk')
+
+def configure(ctx):
+    ctx.load('pebble_sdk')
+
+def build(ctx):
+    ctx.load('pebble_sdk')
+
+    binaries = []
+    cached_env = ctx.env
+    for platform in ctx.env.TARGET_PLATFORMS:
+        ctx.env = ctx.all_envs[platform]
+        ctx.set_group(ctx.env.PLATFORM_NAME)
+        app_elf = '{}/pebble-app.elf'.format(ctx.env.PLATFORM_NAME)
+        ctx.pebble_app(
+            source=ctx.path.ant_glob('src/**/*.c'),
+            target=app_elf,
+        )
+        binaries.append({'platform': platform, 'app_elf': app_elf})
+        ctx.env = cached_env
+
+    ctx.pebble_bundle(binaries=binaries)
